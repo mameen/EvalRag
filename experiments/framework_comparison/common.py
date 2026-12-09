@@ -48,6 +48,14 @@ def evaluate(name: str, dataset: list[dict], retrieve) -> ExperimentResult:
 
 def write_report(result: ExperimentResult, report_dir: Path, framework: str) -> None:
     report_dir.mkdir(parents=True, exist_ok=True)
-    context = {"framework": framework, "source": "experiments/hello_world/data", "dataset_size": len(result.query_results)}
+    context = {
+        "framework": framework,
+        "source": "experiments/hello_world/data",
+        "dataset_size": len(result.query_results),
+        "telemetry": {
+            "provider": "MLflow",
+            "stages": ["extract", "chunk", "embed", "store", "retrieve", "generate", "evaluate", "rank"],
+        },
+    }
     Reporter.to_json([result], output_dir=str(report_dir), context=context)
     Reporter.to_html([result], output_dir=str(report_dir), context=context)

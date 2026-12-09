@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,7 @@ from evalragkit.core.types import (
     QueryResult,
     RetrievalResult,
 )
+from evalragkit.telemetry import MLflowTelemetry
 
 logger = logging.getLogger(__name__)
 
@@ -43,20 +45,27 @@ class Experiment:
     evaluator: Evaluator
     ranker: Ranker | None = None
     config: dict[str, Any] = field(default_factory=dict)
+    telemetry: MLflowTelemetry = field(default_factory=MLflowTelemetry)
 
     def ingest(self, path: str) -> list[Chunk]:
-        logger.info("Extracting: %s", path)
-        document = self.extractor.extract(path)
+        telemetry_run = self.telemetry.run(self.name, self.config)
+        with telemetry_run:
+            with self._step("extract"):
+                logger.info("Extracting: %s", path)
+                document = self.extractor.extract(path)
 
-        logger.info("Chunking: %d chars", len(document.text))
-        chunks = self.chunker.chunk(document)
+            with self._step("chunk", {"input_chars": len(document.text)}):
+                logger.info("Chunking: %d chars", len(document.text))
+                chunks = self.chunker.chunk(document)
 
-        logger.info("Embedding: %d chunks", len(chunks))
-        texts = [c.text for c in chunks]
-        embeddings = self.embedder.embed(texts)
+            with self._step("embed", {"chunks": len(chunks)}):
+                logger.info("Embedding: %d chunks", len(chunks))
+                texts = [c.text for c in chunks]
+                embeddings = self.embedder.embed(texts)
 
-        logger.info("Storing: %d vectors", len(embeddings))
-        self.store.add(chunks, embeddings)
+            with self._step("store", {"vectors": len(embeddings)}):
+                logger.info("Storing: %d vectors", len(embeddings))
+                self.store.add(chunks, embeddings)
 
         return chunks
 
@@ -69,18 +78,21 @@ class Experiment:
         for qa in dataset:
             logger.info("Query: %s", qa.question[:80])
 
-            retrieval = self.retriever.retrieve(qa.question, k=k)
+            with self._step("retrieve", {"k": k}):
+                retrieval = self.retriever.retrieve(qa.question, k=k)
             queries.append(qa.question)
             retrievals.append(retrieval)
 
-            answer = self.generator.generate(qa.question, retrieval.chunks)
+            with self._step("generate", {"chunks": len(retrieval.chunks)}):
+                answer = self.generator.generate(qa.question, retrieval.chunks)
 
-            scores = self.evaluator.evaluate(
-                question=qa.question,
-                answer=answer,
-                ground_truth=qa.ground_truth,
-                context=retrieval.chunks,
-            )
+            with self._step("evaluate"):
+                scores = self.evaluator.evaluate(
+                    question=qa.question,
+                    answer=answer,
+                    ground_truth=qa.ground_truth,
+                    context=retrieval.chunks,
+                )
 
             result.query_results.append(
                 QueryResult(
@@ -104,10 +116,14 @@ class Experiment:
                     for r in retrievals
                 ]
                 relevance_sets = [set(relevance_map.get(q, [])) for q in queries]
-                result.ranking_results = self.ranker.rank(queries, retrieved_ids, relevance_sets)
+                with self._step("rank", {"queries": len(queries)}):
+                    result.ranking_results = self.ranker.rank(queries, retrieved_ids, relevance_sets)
 
         logger.info("Experiment '%s' complete: %d queries, mean scores: %s", self.name, len(dataset), result.mean_scores)
         return result
+
+    def _step(self, name: str, attributes: dict[str, Any] | None = None):
+        return self.telemetry.step(name, attributes) if self.telemetry else nullcontext()
 
     @staticmethod
     def save_result(result: ExperimentResult, path: str) -> None:

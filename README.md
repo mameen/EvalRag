@@ -83,6 +83,19 @@ Experiment.save_result(result, "results/baseline.json")
 `TokenChunker` uses `tiktoken` and interprets `chunk_size` and `chunk_overlap`
 as token counts, not character counts. The default encoding is `cl100k_base`.
 
+## MLflow telemetry
+
+`Experiment` records MLflow telemetry for each pipeline stage: extraction,
+chunking, embedding, storage, retrieval, generation, evaluation, and ranking.
+It logs timings and counts without recording document text, queries, answers,
+or credentials. The default local tracking store is `./mlruns`; set
+`MLFLOW_TRACKING_URI` or pass a tracking URI to `MLflowTelemetry` for a remote
+server.
+
+```bash
+mlflow ui --backend-store-uri ./mlruns
+```
+
 ## Swap components
 
 ```python
