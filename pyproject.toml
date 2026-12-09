@@ -24,9 +24,12 @@ classifiers = [
 ]
 dependencies = [
     "pydantic>=2.0",
+    "tiktoken>=0.7",
 ]
 
 [project.optional-dependencies]
+langchain = ["langchain>=1.0,<2", "langchain-community>=0.4,<1", "langchain-chroma>=1.0,<2", "sentence-transformers>=3,<6"]
+langgraph = ["langchain>=1.0,<2", "langchain-community>=0.4,<1", "langchain-chroma>=1.0,<2", "langgraph>=1.0,<2", "sentence-transformers>=3,<6"]
 chromadb = ["chromadb>=0.4"]
 openai = ["openai>=1.0"]
 unstructured = ["unstructured[all-docs]"]

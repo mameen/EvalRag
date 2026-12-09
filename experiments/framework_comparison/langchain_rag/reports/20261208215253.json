@@ -1,0 +1,260 @@
+{
+  "generated": "2026-12-08T21:52:53.338508",
+  "metrics": [
+    "answer_overlap"
+  ],
+  "experiments": [
+    {
+      "name": "LangChain Vector Retriever",
+      "timestamp": "2026-12-08T21:52:53.163073",
+      "mean_scores": {
+        "answer_overlap": 0.926585
+      },
+      "ranking": [
+        {
+          "metric": "mrr",
+          "value": 0.8875
+        },
+        {
+          "metric": "map",
+          "value": 0.8514583333333332
+        },
+        {
+          "metric": "precision@1",
+          "value": 0.8
+        },
+        {
+          "metric": "recall@1",
+          "value": 0.5225
+        },
+        {
+          "metric": "ndcg@1",
+          "value": 0.8
+        },
+        {
+          "metric": "f1@1",
+          "value": 0.5933333333333334
+        },
+        {
+          "metric": "precision@3",
+          "value": 0.4666666666666666
+        },
+        {
+          "metric": "recall@3",
+          "value": 0.805
+        },
+        {
+          "metric": "ndcg@3",
+          "value": 0.8248249435077147
+        },
+        {
+          "metric": "f1@3",
+          "value": 0.5482142857142858
+        },
+        {
+          "metric": "precision@5",
+          "value": 0.39
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0
+        },
+        {
+          "metric": "ndcg@5",
+          "value": 0.9005089158254389
+        },
+        {
+          "metric": "f1@5",
+          "value": 0.5214285714285715
+        }
+      ],
+      "per_query": [
+        {
+          "question": "Who coined the term Artificial Intelligence and when?",
+          "answer": "THE EVOLUTION OF ARTIFICIAL INTELLIGENCE AND COMPUTING\n\nCHAPTER 1: THE DAWN OF COMPUTING\n\nThe history of computing begins long before electronic computers. Charles Babbage designed the Analytical Engine in 1837, a mechanical general-purpose computer that was never completed during his lifetime. Ada ",
+          "ground_truth": "John McCarthy coined the term Artificial Intelligence in 1956 at the Dartmouth Conference.",
+          "scores": {
+            "answer_overlap": 1.0
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "What is the F1 score formula?",
+          "answer": " accounts for the position of relevant results, assigning higher importance to results appearing earlier in the ranked list. Unlike precision, NDCG can incorporate graded relevance judgments rather than binary relevance.\n\nMean Average Precision computes the average precision at each position where a",
+          "ground_truth": "F1 = 2 \u00d7 (Precision \u00d7 Recall) / (Precision + Recall). It combines precision and recall using the harmonic mean.",
+          "scores": {
+            "answer_overlap": 0.6667
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "How much electricity did GPT-3 training consume?",
+          "answer": "1,287 megawatt-hours of electricity. Responsible AI development requires addressing these challenges through diverse datasets, privacy-preserving techniques, and energy-efficient architectures.\n\n\n all tokens in parallel using self-attention mechanisms that compute relationships between every pair of",
+          "ground_truth": "GPT-3's training consumed an estimated 1,287 megawatt-hours of electricity.",
+          "scores": {
+            "answer_overlap": 0.8333
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "What was XCON and how much money did it save?",
+          "answer": "THE EVOLUTION OF ARTIFICIAL INTELLIGENCE AND COMPUTING\n\nCHAPTER 1: THE DAWN OF COMPUTING\n\nThe history of computing begins long before electronic computers. Charles Babbage designed the Analytical Engine in 1837, a mechanical general-purpose computer that was never completed during his lifetime. Ada ",
+          "ground_truth": "XCON was an expert system used by Digital Equipment Corporation to configure VAX computer systems. It saved the company an estimated forty million dollars per year.",
+          "scores": {
+            "answer_overlap": 0.8824
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "What is the transformer self-attention mechanism?",
+          "answer": " all tokens in parallel using self-attention mechanisms that compute relationships between every pair of positions in a sequence.\n\nThe self-attention mechanism works by projecting input embeddings into queries, keys, and values. Attention scores are computed as the scaled dot product of queries and ",
+          "ground_truth": "Self-attention projects input embeddings into queries, keys, and values. Attention scores are computed as the scaled dot product of queries and keys, then used to weight the values.",
+          "scores": {
+            "answer_overlap": 0.9375
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "What did AlexNet achieve in 2012?",
+          "answer": " deep learning and Monte Carlo tree search.\n\nCHAPTER 4: NEURAL NETWORKS AND DEEP LEARNING\n\nArtificial neural networks are computational models inspired by biological neurons. A perceptron, the simplest neural network, computes a weighted sum of inputs and applies an activation function. Frank Rosenb",
+          "ground_truth": "AlexNet won the ImageNet competition in 2012 by a significant margin, reducing the error rate from 26 percent to 16 percent, sparking the deep learning revolution.",
+          "scores": {
+            "answer_overlap": 0.9333
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "What did the Lighthill Report of 1973 conclude?",
+          "answer": "THE EVOLUTION OF ARTIFICIAL INTELLIGENCE AND COMPUTING\n\nCHAPTER 1: THE DAWN OF COMPUTING\n\nThe history of computing begins long before electronic computers. Charles Babbage designed the Analytical Engine in 1837, a mechanical general-purpose computer that was never completed during his lifetime. Ada ",
+          "ground_truth": "The Lighthill Report of 1973 in the United Kingdom concluded that AI research had failed to achieve its grandiose objectives, leading to government funding being slashed.",
+          "scores": {
+            "answer_overlap": 0.8824
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "What year did Hochreiter and Schmidhuber invent LSTM?",
+          "answer": "THE EVOLUTION OF ARTIFICIAL INTELLIGENCE AND COMPUTING\n\nCHAPTER 1: THE DAWN OF COMPUTING\n\nThe history of computing begins long before electronic computers. Charles Babbage designed the Analytical Engine in 1837, a mechanical general-purpose computer that was never completed during his lifetime. Ada ",
+          "ground_truth": "Long Short-Term Memory networks were invented by Hochreiter and Schmidhuber in 1997, using gate mechanisms to selectively remember and forget information.",
+          "scores": {
+            "answer_overlap": 0.9412
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "MYCIN Stanford bacterial infections",
+          "answer": "3 in the United Kingdom was particularly damaging, concluding that AI research had failed to achieve its grandiose objectives. Government funding was slashed, and many researchers left the field entirely.\n\nExpert systems revived interest in AI during the 1980s. These rule-based programs encoded huma",
+          "ground_truth": "MYCIN was developed at Stanford University and could diagnose bacterial infections and recommend antibiotics with accuracy comparable to human experts.",
+          "scores": {
+            "answer_overlap": 1.0
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "ENIAC weight square feet additions per second",
+          "answer": "THE EVOLUTION OF ARTIFICIAL INTELLIGENCE AND COMPUTING\n\nCHAPTER 1: THE DAWN OF COMPUTING\n\nThe history of computing begins long before electronic computers. Charles Babbage designed the Analytical Engine in 1837, a mechanical general-purpose computer that was never completed during his lifetime. Ada ",
+          "ground_truth": "ENIAC weighed 30 tons, occupied 1,800 square feet, and could perform 5,000 additions per second.",
+          "scores": {
+            "answer_overlap": 0.8
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "How do computers figure out what words mean?",
+          "answer": ". These embeddings capture semantic meaning, placing similar concepts close together in vector space. Popular embedding models include OpenAI's text-embedding-3-small, Sentence-BERT, and locally-run models like nomic-embed-text through Ollama. The embedded chunks are stored in a vector database such",
+          "ground_truth": "Embedding models convert text into dense vector representations that capture semantic meaning, placing similar concepts close together in vector space using contrastive learning.",
+          "scores": {
+            "answer_overlap": 0.9524
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "Why do chatbots sometimes confidently say wrong things?",
+          "answer": " models. The system prompt in a RAG pipeline typically instructs the model to answer questions using only the provided context, to cite specific passages when possible, and to honestly report when the context is insufficient.\n\nChain-of-thought prompting encourages the model to show its reasoning pro",
+          "ground_truth": "Hallucination is a significant challenge where models generate plausible-sounding but incorrect information. Grounding techniques like requiring citations help mitigate this.",
+          "scores": {
+            "answer_overlap": 1.0
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "What technique lets you combine keyword matching with meaning-based lookup?",
+          "answer": ". These embeddings capture semantic meaning, placing similar concepts close together in vector space. Popular embedding models include OpenAI's text-embedding-3-small, Sentence-BERT, and locally-run models like nomic-embed-text through Ollama. The embedded chunks are stored in a vector database such",
+          "ground_truth": "Hybrid retrieval combines vector similarity search with BM25 keyword matching using reciprocal rank fusion, achieving better performance than either method alone.",
+          "scores": {
+            "answer_overlap": 1.0
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "How did scientists fix the problem of signals fading away in multi-layered networks?",
+          "answer": " deep learning and Monte Carlo tree search.\n\nCHAPTER 4: NEURAL NETWORKS AND DEEP LEARNING\n\nArtificial neural networks are computational models inspired by biological neurons. A perceptron, the simplest neural network, computes a weighted sum of inputs and applies an activation function. Frank Rosenb",
+          "ground_truth": "ResNet solved the vanishing gradient problem with skip connections enabling 150+ layer networks. LSTM used gate mechanisms to selectively remember and forget information.",
+          "scores": {
+            "answer_overlap": 0.9474
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "What environmental damage comes from building these large models?",
+          "answer": "1,287 megawatt-hours of electricity. Responsible AI development requires addressing these challenges through diverse datasets, privacy-preserving techniques, and energy-efficient architectures.\n\n\n models. The system prompt in a RAG pipeline typically instructs the model to answer questions using onl",
+          "ground_truth": "The environmental cost of training large models is substantial. GPT-3 consumed 1,287 megawatt-hours. Responsible development requires energy-efficient architectures.",
+          "scores": {
+            "answer_overlap": 1.0
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "How can systems give trustworthy answers by checking external sources instead of guessing?",
+          "answer": " models. The system prompt in a RAG pipeline typically instructs the model to answer questions using only the provided context, to cite specific passages when possible, and to honestly report when the context is insufficient.\n\nChain-of-thought prompting encourages the model to show its reasoning pro",
+          "ground_truth": "RAG addresses the limitation of frozen knowledge by combining information retrieval with generation. Documents are chunked, embedded, stored in vector databases, and retrieved at query time to ground the model's response.",
+          "scores": {
+            "answer_overlap": 0.9048
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "What is the clever shortcut that makes searching billions of vectors fast enough to be useful?",
+          "answer": ". These embeddings capture semantic meaning, placing similar concepts close together in vector space. Popular embedding models include OpenAI's text-embedding-3-small, Sentence-BERT, and locally-run models like nomic-embed-text through Ollama. The embedded chunks are stored in a vector database such",
+          "ground_truth": "Approximate nearest neighbor algorithms trade a small amount of accuracy for dramatic speed improvements. HNSW graphs build multi-layer graph structures enabling logarithmic-time search.",
+          "scores": {
+            "answer_overlap": 0.9091
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "When researchers tell a model to think step-by-step before answering, what happens?",
+          "answer": " models. The system prompt in a RAG pipeline typically instructs the model to answer questions using only the provided context, to cite specific passages when possible, and to honestly report when the context is insufficient.\n\nChain-of-thought prompting encourages the model to show its reasoning pro",
+          "ground_truth": "Chain-of-thought prompting encourages the model to show its reasoning process step by step before providing a final answer, improving accuracy on complex reasoning tasks.",
+          "scores": {
+            "answer_overlap": 0.9412
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "How does controlling randomness in the output affect factual correctness?",
+          "answer": " models. The system prompt in a RAG pipeline typically instructs the model to answer questions using only the provided context, to cite specific passages when possible, and to honestly report when the context is insufficient.\n\nChain-of-thought prompting encourages the model to show its reasoning pro",
+          "ground_truth": "Temperature controls output randomness. Lower temperatures produce deterministic, focused responses suitable for factual QA. Higher temperatures increase creativity but risk inaccuracies. For RAG, 0.0-0.3 is recommended.",
+          "scores": {
+            "answer_overlap": 1.0
+          },
+          "num_chunks": 5
+        },
+        {
+          "question": "How can a machine play board games better than any human who ever lived?",
+          "answer": "THE EVOLUTION OF ARTIFICIAL INTELLIGENCE AND COMPUTING\n\nCHAPTER 1: THE DAWN OF COMPUTING\n\nThe history of computing begins long before electronic computers. Charles Babbage designed the Analytical Engine in 1837, a mechanical general-purpose computer that was never completed during his lifetime. Ada ",
+          "ground_truth": "AlphaGo defeated world champion Lee Sedol using a combination of deep learning and Monte Carlo tree search. Deep Q-Networks combined Q-learning with deep neural networks to master Atari games from pixel input.",
+          "scores": {
+            "answer_overlap": 1.0
+          },
+          "num_chunks": 5
+        }
+      ]
+    }
+  ],
+  "context": {
+    "framework": "LangChain",
+    "source": "experiments/hello_world/data",
+    "dataset_size": 20
+  }
+}

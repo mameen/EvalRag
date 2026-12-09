@@ -11,7 +11,7 @@
 Composable RAG evaluation library. Build experiments by plugging together extractors, chunkers, embedders, retrievers, generators, and evaluators — then compare results across configurations.
 
 - **Composable pipeline** — swap extractors, chunkers, embedders, retrievers, generators, evaluators like LEGO
-- **Hybrid search proving ground** — built-in demo shows BM25+Vector outperforms either alone (+21% F1 lift)
+- **Hybrid search proving ground** — built-in demo compares BM25, vector, and hybrid retrieval
 - **Interactive HTML reports** — F1 scorecards, D3 charts, light/dark mode, timestamped exports
 - **Embedding space visualizations** — PCA scatter plot with retrieval edges + cosine similarity heatmap
 - **Local or cloud models** — run fully local with SentenceTransformers + Ollama (no API keys), or plug in cloud providers like OpenAI
@@ -26,7 +26,7 @@ Composable RAG evaluation library. Build experiments by plugging together extrac
 ## Install
 
 ```bash
-pip install evalragkit                  # core only
+pip install evalragkit                  # core only (tiktoken-backed chunking)
 pip install evalragkit[chromadb,openai] # with ChromaDB + OpenAI
 pip install evalragkit[all]             # everything
 ```
@@ -78,6 +78,11 @@ print(result.mean_scores)
 Experiment.save_result(result, "results/baseline.json")
 ```
 
+## Chunking
+
+`TokenChunker` uses `tiktoken` and interprets `chunk_size` and `chunk_overlap`
+as token counts, not character counts. The default encoding is `cl100k_base`.
+
 ## Swap components
 
 ```python
@@ -105,15 +110,39 @@ for r in results:
     print(f"{r.metric}: {r.value:.3f}")
 ```
 
-## Hello World — Hybrid vs BM25 vs Vector
+## Experiments
 
-Run the built-in demo that proves hybrid search outperforms either approach alone:
+The original hello-world experiment remains the baseline. Two additional
+experiments run the same data and metrics through real LangChain and LangGraph
+integrations:
+
+```bash
+PYTHONPATH=src python experiments/experiment_helloworld.py
+PYTHONPATH=src python experiments/experiment_langchain.py
+PYTHONPATH=src python experiments/experiment_langgraph.py
+```
+
+Each command generates a timestamped JSON and HTML report. The LangChain and
+LangGraph experiments intentionally use the same embedding model, token-aware
+chunking, Chroma vector store, evaluation dataset, and top-k settings as the
+baseline. They compare framework integration and orchestration, not retrieval
+quality; identical scores are expected.
+
+The optional dependencies are:
+
+```bash
+pip install evalragkit[langchain]
+pip install evalragkit[langgraph]
+```
+
+See the [framework comparison notes](experiments/framework_comparison/README.md)
+for the experiment-specific details.
+
+The baseline also remains available directly:
 
 ```bash
 PYTHONPATH=src python experiments/hello_world/run.py
 ```
-
-Generates a timestamped interactive HTML report with F1 scorecards, D3 charts, PCA embedding scatter plot, and cosine similarity heatmap. See the [demo report](https://github.com/mameen/EvalRag/blob/main/experiments/hello_world/reports/demo_hybrid_vs_bm25_vs_vector.html) for sample output.
 
 To create your own experiment, duplicate the `experiments/hello_world/` folder or start from [`experiments/template.py`](https://github.com/mameen/EvalRag/blob/main/experiments/template.py).
 
