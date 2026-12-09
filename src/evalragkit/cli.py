@@ -20,8 +20,8 @@ app = typer.Typer(help="EvalRag - composable RAG evaluation")
 
 @app.command()
 def run(
-    config: Path = typer.Argument(..., help="Experiment config JSON"),
-    output: Path = typer.Option("results.json", help="Output path for results"),
+    config: Path = typer.Argument(..., help="Experiment config JSON"),  # noqa: B008
+    output: Path = typer.Option("results.json", help="Output path for results"),  # noqa: B008
 ):
     """Run an experiment from a config file."""
     from evalragkit.registry import build_experiment
@@ -40,7 +40,7 @@ def run(
 
 @app.command()
 def compare(
-    files: list[Path] = typer.Argument(..., help="Result JSON files to compare"),
+    files: list[Path] = typer.Argument(..., help="Result JSON files to compare"),  # noqa: B008
     fmt: str = typer.Option("table", help="Output format: table or json"),
 ):
     """Compare experiment results side by side."""

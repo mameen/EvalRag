@@ -31,7 +31,6 @@ def test_token_chunker_uses_tokens_not_characters():
 
 
 def test_token_chunker_rejects_invalid_window():
-    doc = Document(path=Path("test.txt"), text="hello", metadata={})
     for chunk_size, overlap in [(0, 0), (10, -1), (10, 10)]:
         try:
             TokenChunker(chunk_size=chunk_size, chunk_overlap=overlap)

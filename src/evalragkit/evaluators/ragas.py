@@ -18,6 +18,7 @@ class RagasEvaluator:
         ground_truth: str,
         context: list[Chunk],
     ) -> list[EvaluationScore]:
+        from datasets import Dataset
         from ragas import evaluate as ragas_evaluate
         from ragas.metrics import (
             answer_relevancy,
@@ -25,7 +26,6 @@ class RagasEvaluator:
             context_recall,
             faithfulness,
         )
-        from datasets import Dataset
 
         metric_map = {
             "faithfulness": faithfulness,
